@@ -33,6 +33,23 @@ def test_writer_retries_a_transient_503_then_succeeds(monkeypatch):
     assert out == {"ok": 1} and calls["n"] == 2
 
 
+def test_writer_retries_a_read_timeout_then_succeeds(monkeypatch):
+    # A slow answer raises a bare TimeoutError (not URLError) from the socket read; 5 of 6 failed
+    # runs on 2026-12-24 died on the first one without a retry.
+    calls = {"n": 0}
+
+    def slow(req, timeout=60):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise TimeoutError("The read operation timed out")
+        return _Resp(b'{"ok": 1}')
+
+    monkeypatch.setattr(diary.urllib.request, "urlopen", slow)
+    monkeypatch.setattr(diary.time, "sleep", lambda s: None)
+    out = diary._post(diary.urllib.request.Request("http://x", data=b"{}"))
+    assert out == {"ok": 1} and calls["n"] == 2
+
+
 def test_scrub_removes_links_keys_hashes_and_addresses():
     s = diary.scrub("see https://example.com/x?token=abc ghp_ABCDEFGHIJKLMNOP 0x" + "ab" * 20 + " " + "f" * 40 + " api_key=zzz")
     assert "https://" not in s and "ghp_" not in s and "0xabab" not in s and "f" * 40 not in s and "zzz" not in s

@@ -216,7 +216,7 @@ def _post(req: urllib.request.Request, tries: int = 7) -> dict:
                 time.sleep(min(2 ** i, 15))
                 continue
             raise SystemExit(f"the writer refused the request ({e.code}): {e.read().decode(errors='replace')[:300]}") from None
-        except urllib.error.URLError:
+        except (urllib.error.URLError, TimeoutError):
             if i < tries - 1:
                 time.sleep(min(2 ** i, 15))
                 continue
