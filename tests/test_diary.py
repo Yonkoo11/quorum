@@ -145,6 +145,44 @@ def test_write_honours_a_nothing_reply_from_gemini(monkeypatch):
     assert diary.write({"releases": []}) == "NOTHING"
 
 
+def _gemini_down_claude_up(calls):
+    def post(req):
+        calls.append(req.full_url)
+        if "googleapis" in req.full_url:
+            raise SystemExit("the writer refused the request (503): high demand")
+        return {"content": [{"type": "text", "text": "<b>Shipped</b>\nfetch fixed"}],
+                "usage": {"input_tokens": 900, "output_tokens": 60}}
+    return post
+
+
+def test_write_falls_back_to_the_paid_writer_when_gemini_refuses(monkeypatch, capsys):
+    monkeypatch.setenv("GEMINI_API_KEY", "g")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "a")
+    monkeypatch.setenv("DIARY_MODEL", "gemini-2.0-flash")   # the gemini override must not reach the paid writer
+    monkeypatch.delenv("DIARY_FALLBACK_MODEL", raising=False)
+    calls, bodies = [], []
+    post = _gemini_down_claude_up(calls)
+    monkeypatch.setattr(diary, "_post", lambda req: (bodies.append(req.data), post(req))[1])
+    assert diary.write({"releases": []}) == "<b>Shipped</b>\nfetch fixed"
+    assert len(calls) == 2 and "anthropic.com" in calls[1]   # one paid call, never a loop
+    assert b'"claude-sonnet-5"' in bodies[1]
+    out = capsys.readouterr().out
+    assert "falling back" in out and "900" in out and "60" in out   # the paid call and its size are in the log
+
+
+def test_write_still_fails_when_gemini_refuses_and_there_is_no_paid_key(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "g")
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    calls = []
+    monkeypatch.setattr(diary, "_post", _gemini_down_claude_up(calls))
+    try:
+        diary.write({"releases": []})
+        raise AssertionError("expected the refusal to surface")
+    except SystemExit as e:
+        assert "503" in str(e)
+    assert len(calls) == 1
+
+
 def test_gate_drops_what_the_rules_forbid():
     assert diary.unfit("<b>Fine</b>\nwe fixed the fetch on two chains") is None
     assert diary.unfit("we shipped it — finally") == "dash"

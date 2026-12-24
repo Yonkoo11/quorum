@@ -11,7 +11,8 @@ twice. There is no database.
 Environment: GITHUB_REPO (owner/name), GITHUB_TOKEN (given by Actions; optional
 locally), the writer key, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. The writer uses
 Google's free-tier Gemini when GEMINI_API_KEY is set, else Anthropic when
-ANTHROPIC_API_KEY is set; DIARY_MODEL overrides the model. Only the --dry path
+ANTHROPIC_API_KEY is set; DIARY_MODEL overrides the model. With both keys set, a Gemini failure
+falls back to Anthropic once (DIARY_FALLBACK_MODEL). Only the --dry path
 works without the Telegram values. Nothing here prints a secret.
 
 Backfill: set DIARY_STATE to a file the workflow carries between runs (via cache) and DIARY_MAX_HOURS
@@ -243,7 +244,24 @@ def ask_anthropic(model: str, system: str, user: str) -> str:
     out = _post(urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, method="POST",
                 headers={"x-api-key": os.getenv("ANTHROPIC_API_KEY", ""),
                          "anthropic-version": "2023-06-01", "content-type": "application/json"}))
+    use = out.get("usage") or {}
+    print(f"paid writer {model}: {use.get('input_tokens')} tokens in, {use.get('output_tokens')} out")
     return "".join(c.get("text", "") for c in out.get("content", [])).strip()
+
+
+def ask(provider: str, model: str, system: str, user: str) -> tuple[str, str, str]:
+    """The entry text and who wrote it. If free Gemini fails after its retries and a paid key is set,
+    ask Anthropic once (DIARY_FALLBACK_MODEL), so a busy free tier does not stall the diary."""
+    if provider != "gemini":
+        return ask_anthropic(model, system, user), provider, model
+    try:
+        return ask_gemini(model, system, user), provider, model
+    except (SystemExit, urllib.error.URLError, TimeoutError) as e:
+        if not os.getenv("ANTHROPIC_API_KEY"):
+            raise
+        paid = os.getenv("DIARY_FALLBACK_MODEL", "claude-sonnet-5")
+        print(f"gemini failed ({str(e)[:120]}); falling back to the paid writer {paid}")
+        return ask_anthropic(paid, system, user), "anthropic", paid
 
 
 def write(activity: dict) -> str:
@@ -251,7 +269,7 @@ def write(activity: dict) -> str:
     for_model = {**activity, "releases": [{k: v for k, v in r.items() if k != "url"} for r in activity["releases"]]}
     user = "Repository activity as JSON. Write the entry or reply NOTHING.\n\n" + json.dumps(for_model)
     provider, model = writer()
-    text = (ask_gemini if provider == "gemini" else ask_anthropic)(model, VOICE, user)
+    text, provider, model = ask(provider, model, VOICE, user)
     if is_nothing(text):
         print(f"writer ({provider}/{model}) replied NOTHING")
         return "NOTHING"
