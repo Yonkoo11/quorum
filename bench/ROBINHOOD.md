@@ -62,9 +62,9 @@ The whole run was then re-done twice, as the lenses grew:
 
 The third run added `consistency-lens`, the ninth, and it takes part in 115 of the 339, which is why the total rose. **All 115 were read by hand** (the other 224 are the reentrancy, arithmetic and old-access findings the earlier runs already characterised). Of the 115: 113 false, and two real bugs on live code that the audits had not touched, plus the two Virtuals findings the modern-audit corpus already carries.
 
-1. **A Uniswap V4 hook where anyone can steal another position's fees.** `B20HUBHook.setPending` in madebyshun/blue-agent is `external` with no caller check, while the sibling that writes the same pool binding is `onlyPoolManager`. An attacker binds a junk pool to their own address and a victim's LP tokenId in one transaction, then calls the permissionless `claimFees`, which sweeps the victim position's fees to the hook and pays the attacker 80%. A code comment calls `claimFees` a revert stub; the collect path is fully implemented. The hook is deployed on Base 8453 (the repo's own notes verify its treasury on-chain, dated 2026-08-18).
+1. **An access-control bug in the fee handling of a deployed contract.** Reported privately to its maintainer. The project and the details stay out of this file until it is fixed.
 
-2. **A circuit-breaker registry anyone can seize.** `BreakerRegistry.arm` in millw14/merrymen has no check that the caller controls the account it arms; the first caller becomes the permanent owner, and every other function is `onlyOwner`. An attacker front-runs the real owner, becomes the breaker owner for a victim account, and can `halt` it with no reset path for the victim. Griefing and denial of service, no direct profit.
+2. **An access-control bug in a safety contract.** No funds can be taken through it. The project and the details stay out of this file until its maintainer has had the report and time to fix it.
 
 The 113 false ones fall into the same shapes recorded in [MODERN.md](MODERN.md): a caller-keyed write, a fresh-slot-only registration, a one-shot init flag (the OpenZeppelin modifier and hand-rolled `if (_initialized) revert`), a value fixed by a signature, Merkle proof, vote or oracle, a payout whose recipient is never the caller, or a demo, test or benchmark file.
 

@@ -26,6 +26,6 @@ Brian voice (edge-tts en-US-BrianNeural), GAP mode. Every number verified real t
 ## Real content verified (this session)
 - Four proofs to the wei: Unistreet +0.0072 WETH, Sandbox +1,000,000 SAND, Squid +712 USDC, GaslessReservoir +0.836 WETH (blind). prove/proofs/*.json, bench/STREAM.md.
 - 64% recall / 143 contracts / 11 runs; reentrancy 72% vs Slither 62%; Slither wins access-control. bench/BENCHMARK.md, bench/README.md:143, docs/index.html chart.
-- Socket/Bungee (cross-chain bridge) confirmed a latent defect in its RFQ vault on Robinhood Chain, fix scheduled. ai/FINDING-rfq-vault-executor.md (private disclosure).
+- A cross-chain bridge confirmed a latent defect Quorum reported privately, fix scheduled. The name and details stay private until the fix is live.
 - On-chain claim: RH ClaimRegistry 0xDeA0..3Ea3, Arbitrum One ClaimRegistry 0xd2ca..2774, 100,000 QUORUM burned per claim. CLAUDE.md Verified Facts.
 - Roadmap: hunt-and-prove across verified Arbitrum-chain contracts >$10k; kill test if nothing proves. SUBMISSION.md.
