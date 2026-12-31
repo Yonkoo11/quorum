@@ -1,12 +1,12 @@
 {
  "read": "2026-12-31",
  "totals": {
-  "accepted": 47,
-  "waiting": 17,
+  "accepted": 48,
+  "waiting": 19,
   "refused": 26,
   "merged": 27,
   "findings": 15,
-  "fixed": 5,
+  "fixed": 6,
   "replays": 4
  },
  "entries": [
@@ -452,6 +452,24 @@
    "count": 1
   },
   {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Archive Budget Office quarterly implementation reports (#330)",
+   "where": "Hepteract-Group/naijaledger",
+   "url": "https://github.com/Hepteract-Group/naijaledger/pull/414",
+   "date": "2026-12-31",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Rate decorated common words low and long passphrases as strong",
+   "where": "NoirWallet/noir-wallet",
+   "url": "https://github.com/NoirWallet/noir-wallet/pull/402",
+   "date": "2026-12-31",
+   "count": 1
+  },
+  {
    "count": 1,
    "what": "Reentrancy across two staked services: the contract pays out more than it holds",
    "where": "Olas",
@@ -497,7 +515,7 @@
   },
   {
    "count": 1,
-   "what": "Finding 233, details private until the report is public",
+   "what": "Finding 233. The link needs a Cantina login, and details stay private until the report is public",
    "where": "Revert Finance",
    "judge": "Cantina",
    "severity": "Medium",
@@ -615,6 +633,15 @@
    "where": "OpenZcash",
    "side": "fixed",
    "url": "https://github.com/Michae2xl/openzcash/issues/304",
+   "kind": "fixed",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "New Morpho vaults would stop being recognised after 31 January 2027",
+   "where": "rotki",
+   "side": "fixed",
+   "url": "https://github.com/rotki/rotki/issues/14106",
    "kind": "fixed",
    "state": "accepted"
   },

@@ -38,7 +38,7 @@
       "url": "https://code4rena.com/reports/2026-01-olas#m-06-changeranges-silently-fails-when-price-is-out-of-tick-range-sending-all-liquidity-to-treasury-instead-of-creating-new-position"
     },
     {
-      "what": "Finding 233, details private until the report is public",
+      "what": "Finding 233. The link needs a Cantina login, and details stay private until the report is public",
       "where": "Revert Finance",
       "judge": "Cantina",
       "severity": "Medium",
@@ -132,6 +132,12 @@
       "where": "OpenZcash",
       "side": "fixed",
       "url": "https://github.com/Michae2xl/openzcash/issues/304"
+    },
+    {
+      "what": "New Morpho vaults would stop being recognised after 31 January 2027",
+      "where": "rotki",
+      "side": "fixed",
+      "url": "https://github.com/rotki/rotki/issues/14106"
     }
   ],
   "replays": [
