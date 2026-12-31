@@ -6,7 +6,8 @@
   python3 scripts/record.py PULLS.json --links    also open every link
 
 PULLS.json holds the outside pull requests as GitHub returned them. record/entries.json is kept by hand.
-An accepted entry must open on a page this account does not control, or be a test anybody can rerun.
+An accepted entry must open on a page this account does not control. A replay is a test anybody can rerun;
+it is listed but not counted as accepted.
 """
 import html, json, re, sys, urllib.error, urllib.request
 from pathlib import Path
@@ -55,7 +56,7 @@ def build(pulls, kept):
     """All entries plus the totals, from the pull requests and the hand-kept file."""
     entries = [pull_entry(key, pull) for key, pull in pulls.items()]
     for name, kind, state in (("findings", "finding", "accepted"), ("fixed", "fixed", "accepted"),
-                              ("replays", "replay", "accepted"),
+                              ("replays", "replay", "replayed"),
                               ("waiting", "report", "waiting"), ("refused", "report", "refused")):
         entries += [check_entry({"count": 1, **e, "kind": kind, "state": state}) for e in kept[name]]
     total = lambda **want: sum(e["count"] for e in entries if all(e[k] == v for k, v in want.items()))

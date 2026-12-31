@@ -15,7 +15,7 @@ MERGED = {"state": "merged", "title": "fix(hooks): fail closed", "opened": "2026
 def test_totals_and_title():
     built = record.build({"a/b#1": MERGED}, KEPT)
     assert built["totals"]["merged"] == 1
-    assert built["totals"]["accepted"] == 1 + sum(built["totals"][k] for k in ("findings", "fixed", "replays"))
+    assert built["totals"]["accepted"] == 1 + sum(built["totals"][k] for k in ("findings", "fixed"))
     assert built["entries"][0]["what"] == "Fail closed"
 
 

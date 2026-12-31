@@ -1,7 +1,7 @@
 {
  "read": "2026-12-31",
  "totals": {
-  "accepted": 51,
+  "accepted": 47,
   "waiting": 17,
   "refused": 26,
   "merged": 27,
@@ -625,7 +625,7 @@
    "result": "0.0072 WETH",
    "url": "https://github.com/Yonkoo11/quorum/blob/main/prove/proofs/UnistreetLaunchpad.t.sol",
    "kind": "replay",
-   "state": "accepted"
+   "state": "replayed"
   },
   {
    "count": 1,
@@ -634,7 +634,7 @@
    "result": "1,000,000 SAND",
    "url": "https://github.com/Yonkoo11/quorum/blob/main/prove/proofs/SandboxOFT.t.sol",
    "kind": "replay",
-   "state": "accepted"
+   "state": "replayed"
   },
   {
    "count": 1,
@@ -643,7 +643,7 @@
    "result": "712 USDC",
    "url": "https://github.com/Yonkoo11/quorum/blob/main/prove/proofs/NewMarketTrading.t.sol",
    "kind": "replay",
-   "state": "accepted"
+   "state": "replayed"
   },
   {
    "count": 1,
@@ -652,7 +652,7 @@
    "result": "0.836 WETH",
    "url": "https://github.com/Yonkoo11/quorum/blob/main/prove/proofs/GaslessReservoirEnabler.t.sol",
    "kind": "replay",
-   "state": "accepted"
+   "state": "replayed"
   },
   {
    "count": 2,
