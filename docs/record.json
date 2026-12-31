@@ -2,7 +2,7 @@
  "read": "2026-12-31",
  "totals": {
   "accepted": 48,
-  "waiting": 19,
+  "waiting": 20,
   "refused": 26,
   "merged": 27,
   "findings": 15,
@@ -10,6 +10,33 @@
   "replays": 4
  },
  "entries": [
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Support NU7 and NU8 transactions",
+   "where": "hhanh00/zcash-walletd",
+   "url": "https://github.com/hhanh00/zcash-walletd/pull/70",
+   "date": "2026-12-31",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Archive Budget Office quarterly implementation reports (#330)",
+   "where": "Hepteract-Group/naijaledger",
+   "url": "https://github.com/Hepteract-Group/naijaledger/pull/414",
+   "date": "2026-12-31",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Rate decorated common words low and long passphrases as strong",
+   "where": "NoirWallet/noir-wallet",
+   "url": "https://github.com/NoirWallet/noir-wallet/pull/402",
+   "date": "2026-12-31",
+   "count": 1
+  },
   {
    "kind": "pull",
    "state": "waiting",
@@ -449,24 +476,6 @@
    "where": "foundry-rs/forge-std",
    "url": "https://github.com/foundry-rs/forge-std/pull/887",
    "date": "2026-07-26",
-   "count": 1
-  },
-  {
-   "kind": "pull",
-   "state": "waiting",
-   "what": "Archive Budget Office quarterly implementation reports (#330)",
-   "where": "Hepteract-Group/naijaledger",
-   "url": "https://github.com/Hepteract-Group/naijaledger/pull/414",
-   "date": "2026-12-31",
-   "count": 1
-  },
-  {
-   "kind": "pull",
-   "state": "waiting",
-   "what": "Rate decorated common words low and long passphrases as strong",
-   "where": "NoirWallet/noir-wallet",
-   "url": "https://github.com/NoirWallet/noir-wallet/pull/402",
-   "date": "2026-12-31",
    "count": 1
   },
   {
