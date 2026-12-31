@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="hey-research-verification" content="rma0A12gxSApa__ZoqScG3gBTUE6skm5">
-<title>Quorum: prove it, or drop it</title>
-<meta name="description" content="Quorum finds exploitable bugs in EVM contracts and publishes only the ones it can prove by running the exploit on a fork — and publishes how often it is wrong on hacks it has never seen.">
+<title>Quorum: security work somebody else agreed with</title>
+<meta name="description" content="Bugs reported and fixes sent by dr. alex (yonko, soligxbt) in 2026: what was accepted, what is waiting and what was turned down.">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="icon" href="./favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="theme-color" content="#f3eee4">
-<meta property="og:title" content="Quorum: prove it, or drop it">
-<meta property="og:description" content="Four real 2026 hacks drained by a generated exploit, each reproducing to the wei. A finding is a claim until an exploit settles it.">
-<meta property="og:image" content="https://runquorum.site/post-2.png">
+<meta property="og:title" content="Quorum: security work somebody else agreed with">
+<meta property="og:description" content="Every report and fix from 2026, with the page where a judge or a maintainer agreed. The ones turned down are listed too.">
+<meta property="og:image" content="https://runquorum.site/record-card.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script>try{var m=localStorage.getItem("quorum-theme");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-theme",m);}catch(e){}</script>
@@ -22,9 +22,9 @@
 @font-face { font-family: "IBM Plex Sans"; src: url("./fonts/IBMPlexSans-Medium.woff2") format("woff2"), url("./fonts/IBMPlexSans-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: block; }
 </style>
 <link rel="stylesheet" href="./quorum.css">
-<link rel="stylesheet" href="./front.css">
+<link rel="stylesheet" href="./record.css">
 <script src="./quorum.js" defer></script>
-<script src="./front.js" defer></script>
+<script src="./record.js" defer></script>
 </head>
 <body data-memory="on">
 <a class="skip label" href="#main">Skip to content</a>
@@ -33,122 +33,144 @@
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="./"><svg class="mark" data-mark="agreed" viewBox="0 0 56 38" aria-hidden="true" focusable="false"><g clip-path="url(#lens-clip)"><circle class="vesica" cx="37" cy="19" r="17"/></g><circle cx="19" cy="19" r="17"/><circle cx="37" cy="19" r="17"/></svg><span>Quorum</span></a>
-    <nav aria-label="Sections"><ul class="label"><li><a href="././" aria-current="page">Front page</a></li><li><a href="./lenses/">Lenses</a></li><li><a href="./memory/">Memory</a></li><li><a href="./registry/">Registry</a></li><li><a href="./start/">Run it</a></li></ul></nav>
+    <nav aria-label="Sections"><ul><li><a href="#record">Record</a></li><li><a href="#bugs">Bugs</a></li><li><a href="#how">How I report</a></li><li><a href="#tool">The tool</a></li></ul></nav>
     <button type="button" class="btn theme" id="theme-toggle">Theme</button>
   </div>
 </header>
-<main id="main" class="page" data-screen="hero">
-<div class="stage">
-
-<section class="screen screen--hero" aria-labelledby="h-stmt">
-  <div class="hero wrap">
-    <div class="hero__content">
-      <h1 class="display" id="h-stmt">
-        <span class="line" data-reveal style="--rv-delay:267ms;--rv-dur:483ms">Prove it.</span>
-        <span class="line g" data-reveal style="--rv-delay:417ms;--rv-dur:450ms">Or drop it.</span>
-      </h1>
-      <p class="lede" data-reveal style="--rv-delay:833ms;--rv-dur:617ms">A finding is a claim until an exploit settles it. Quorum hunts EVM contracts, then writes a Foundry exploit on a fork and publishes only what actually drains the attacker's balance. Four real 2026 hacks, proven to the wei. Each proof settles as a paid on-chain claim, live on Robinhood Chain and Arbitrum One. It began as a memory experiment &mdash; flip the switch below to see that origin.</p>
-      <div class="test" data-reveal style="--rv-delay:833ms;--rv-dur:600ms">
-        <div class="switch" role="group" aria-label="Memory"><button type="button" id="btn-on" aria-pressed="true" aria-controls="pane-on">Memory on</button><button type="button" id="btn-off" aria-pressed="false" aria-controls="pane-off">Memory off</button></div>
-        <p class="answer"><span class="number" id="answer-n" aria-live="polite">2</span><span class="answer-word">confirmed</span></p>
-      </div>
-      <div class="measured" data-reveal style="--rv-delay:850ms;--rv-dur:600ms">
-        <p class="label">Proven by running the exploit</p>
-        <ul class="label">
-          <li>Unistreet &mdash; 0.0072 WETH</li>
-          <li>Sandbox &mdash; 1,000,000 SAND</li>
-          <li>Squid &mdash; 712 USDC</li>
-          <li>GaslessReservoir &mdash; 0.836 WETH, blind</li>
-        </ul>
-        <p class="label">The on-chain claim layer is live: <a href="https://robinhoodchain.blockscout.com/address/0xDeA0792cEc959CE6893C24dEeFc6FE9B047a3Ea3">Robinhood Chain</a> &middot; <a href="https://arbiscan.io/address/0xd2cad31A080b0daE98d9d6427e500B50bCb92774">Arbitrum One</a></p>
-      </div>
-      <p class="actions" data-reveal style="--rv-delay:1017ms;--rv-dur:500ms">
-        <a class="btn primary" href="https://github.com/Yonkoo11/quorum/tree/main/prove/proofs">The proofs</a>
-        <a class="textlink" href="./lenses/">The origin: ten lenses</a>
-      </p>
-    </div>
-    <div class="hero__panel">
-      <div class="wash" data-reveal style="--rv-delay:90ms;--rv-dur:970ms">
-        <video class="wash__video" autoplay muted loop playsinline preload="metadata" poster="./media/deletion-test.jpg" aria-hidden="true"><source src="./media/deletion-test.mp4" type="video/mp4"></video>
-        <img class="wash__poster" src="./media/deletion-test.jpg" alt="" aria-hidden="true">
-      </div>
-      <header class="plabel slab__label" data-reveal style="--rv-delay:1675ms;--rv-dur:760ms">
-        <svg class="mark" data-mark="agreed" viewBox="0 0 56 38" aria-hidden="true" focusable="false"><g clip-path="url(#lens-clip)"><circle class="vesica" cx="37" cy="19" r="17"/></g><circle cx="19" cy="19" r="17"/><circle cx="37" cy="19" r="17"/></svg>
-        <h2>The deletion test</h2>
-        <span class="aside" id="term-state">Memory on</span>
-      </header>
-      <p class="slab__caption" data-reveal style="--rv-delay:1783ms;--rv-dur:350ms">The same ten lenses on the same two files, memory on and then memory off. Flip the switch to read what each run confirmed.</p>
-      <div class="panes-text">
-        <pre class="terminal" id="pane-on" tabindex="0" aria-label="Terminal output, memory on">$ quorum run --targets fixtures/VulnerableVault.sol fixtures/OpenFeeSetter.sol
-  QUORUM    VulnerableVault.sol:withdraw   reentrancy   corroborated by callorder-lens, guard-lens
-  QUORUM    OpenFeeSetter.sol:setFeeRate   unguarded-state-write   corroborated by modifier-lens, sender-lens
-scanned 20 lens-units | confirmed 2 | recalled 1 | candidates 5</pre>
-        <pre class="terminal" id="pane-off" tabindex="0" aria-label="Terminal output, memory off" hidden># same swarm, same contracts, memory removed
-$ quorum run --no-memory --targets targets/*.sol
-scanned 40 lens-units | confirmed 0 | recalled 0 | candidates 26
-nothing was confirmed, recalled or suppressed: without memory the swarm
-cannot corroborate, recognise or forget.</pre>
-      </div>
-    </div>
-  </div>
+<main id="main">
+<div class="split wrap">
+<section class="open" aria-labelledby="h-open">
+  <h1 class="display" id="h-open"><span>It counts when</span> <br><span class="g">someone else agrees.</span></h1>
+  <p class="lede">I'm dr. alex. I look for bugs in crypto code and send fixes. This is my record for 2026: what a judge or a maintainer accepted, what is still waiting, and what was turned down.</p>
+  <nav class="key" aria-label="The record">
+    <a href="#accepted"><svg class="lens" viewBox="0 0 115 80" aria-hidden="true" focusable="false"><path class="v" d="M57.5 12.0 A33 33 0 0 1 57.5 68.0 A33 33 0 0 1 57.5 12.0"/><circle cx="40" cy="40" r="33"/><circle cx="75" cy="40" r="33"/></svg><b><!--n-accepted-->51<!--/n-accepted--></b><span class="word">accepted</span></a>
+    <a href="#waiting"><svg class="lens" viewBox="0 0 115 80" aria-hidden="true" focusable="false"><circle cx="40" cy="40" r="33"/><circle cx="75" cy="40" r="33"/></svg><b><!--n-waiting-->17<!--/n-waiting--></b><span class="word">waiting for an answer</span></a>
+    <a href="#refused"><svg class="lens" viewBox="0 0 148 80" aria-hidden="true" focusable="false"><circle cx="36" cy="40" r="33"/><circle cx="112" cy="40" r="33"/></svg><b><!--n-refused-->26<!--/n-refused--></b><span class="word">turned down</span></a>
+  </nav>
 </section>
 
-<section class="screen screen--numbers" id="numbers" aria-labelledby="h-numbers">
-  <div class="numbers wrap">
-    <header class="numbers__head">
-      <div>
-        <p class="label">The numbers</p>
-        <h2 class="display" id="h-numbers"><span class="line">Measured.</span> <span class="line">Every file kept.</span></h2>
-      </div>
-      <p class="intro">Ten lenses over 143 contracts with known bugs, a second set of ten bugs they were never tuned on, and Slither run on the same files with the same rule. Each panel links to the file that produced it. Measured against recent audits as well: of 131 findings across 16 contests, the four risks here are 5% of what was reported, and the rule confirms two of those 7, after a ninth lens was built for that gap. <a href="https://github.com/Yonkoo11/quorum/blob/main/bench/MODERN.md">That file</a> names every miss.</p>
-    </header>
-    <div class="band c-5-4-3">
-      <section class="panel raised p-precision" aria-labelledby="h-precision">
-        <header class="plabel"><svg class="mark" data-mark="agreed" viewBox="0 0 56 38" aria-hidden="true" focusable="false"><g clip-path="url(#lens-clip)"><circle class="vesica" cx="37" cy="19" r="17"/></g><circle cx="19" cy="19" r="17"/><circle cx="37" cy="19" r="17"/></svg><h2 id="h-precision">Right when it flags</h2><span class="aside">reentrancy</span></header>
-        <p class="big">72%</p>
-        <dl class="bars">
-          <div><dt>One lens alone</dt><dd><span class="bar-track"><span class="bar-fill" style="--v:31"></span></span><span class="bar-n">31%</span></dd></div>
-          <div class="win"><dt>Two must agree</dt><dd><span class="bar-track"><span class="bar-fill" style="--v:72"></span></span><span class="bar-n">72%</span></dd></div>
-        </dl>
-        <p>Of the flags Quorum raises for the most common bug, on 143 contracts with known bugs, this many are right.</p>
-        <a class="more" href="https://github.com/Yonkoo11/quorum/blob/main/bench/BENCHMARK.md">The file</a>
-      </section>
-      <section class="panel p-history" aria-labelledby="h-history">
-        <header class="plabel"><svg class="mark" data-mark="agreed" viewBox="0 0 56 38" aria-hidden="true" focusable="false"><g clip-path="url(#lens-clip)"><circle class="vesica" cx="37" cy="19" r="17"/></g><circle cx="19" cy="19" r="17"/><circle cx="37" cy="19" r="17"/></svg><h2 id="h-history">Bugs found</h2><span class="aside">eleven runs</span></header>
-        <p class="chart__ends"><span class="chart__from">1%</span><span class="chart__to g">64%</span></p>
-        <svg class="chart" viewBox="0 0 420 100" role="img" aria-label="Recall across eleven benchmark runs: 1, 23, 31, 40, 62, 63, 63, 62, 62, 63 and 64 percent">
-          <polygon class="chart__area" points="16,98 16,92.2 52.4,92.2 52.4,74.6 88.7,74.6 88.7,68.2 125.1,68.2 125.1,61 161.5,61 161.5,43.4 197.8,43.4 197.8,42.6 234.2,42.6 270.5,42.6 270.5,43.4 306.9,43.4 343.3,43.4 343.3,42.6 379.6,42.6 379.6,41.8 416,41.8 416,98"/>
-          <path class="chart__line" pathLength="1" d="M16,92.2 H52.4 V74.6 H88.7 V68.2 H125.1 V61 H161.5 V43.4 H197.8 V42.6 H234.2 H270.5 V43.4 H306.9 H343.3 V42.6 H379.6 V41.8 H416"/>
-          <circle class="chart__dot" cx="416" cy="41.8" r="5"/>
-        </svg>
-        <p class="chart__axis label"><span>first run</span><span>eleventh run</span></p>
-        <p>Recall on the same 143 contracts, from the hackathon build to today. Every before-file is in the repo.</p>
-        <a class="more" href="https://github.com/Yonkoo11/quorum/blob/main/bench/README.md">The file</a>
-      </section>
-      <section class="panel p-slither" aria-labelledby="h-slither">
-        <header class="plabel"><svg class="mark" data-mark="agreed" viewBox="0 0 56 38" aria-hidden="true" focusable="false"><g clip-path="url(#lens-clip)"><circle class="vesica" cx="37" cy="19" r="17"/></g><circle cx="19" cy="19" r="17"/><circle cx="37" cy="19" r="17"/></svg><h2 id="h-slither">Against Slither</h2></header>
-        <table class="vs">
-          <thead><tr><th scope="col"><span class="visually-hidden">Measure</span></th><th scope="col">Quorum</th><th scope="col">Slither</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Reentrancy, flags right</th><td class="g">72%</td><td>62%</td></tr>
-            <tr><th scope="row">Access control, found</th><td>10%</td><td class="g">33%</td></tr>
-            <tr><th scope="row">Arithmetic, found</th><td class="g">81%</td><td>0%</td></tr>
-          </tbody>
-        </table>
-        <p>Same files, same rule. The row Slither wins stays on the page.</p>
-        <a class="more" href="https://github.com/Yonkoo11/quorum/blob/main/bench/SLITHER.md">The file</a>
-      </section>
-    </div>
-  </div>
-  <p class="fine numbers__foot">MIT licensed. Memory is a local file; nothing is uploaded. <a href="https://github.com/Yonkoo11/quorum">Code</a> · <a href="https://t.me/runQuorumchat">Telegram</a></p>
+<div class="stream">
+<section class="bugs" id="bugs" aria-label="Three bugs, drawn">
+  <article class="bug"><div class="bug__text"><h3>Paid twice, written down once</h3>
+    <p>Close two staked services inside one call and the second payment vanishes from the books. The contract thinks it still has the money.</p>
+    <p class="src">Olas, High. Example numbers. <a href="https://code4rena.com/reports/2026-01-olas#h-05-insolvency-via-cross-service-reentrancy-in-stakingbase_withdraw">The judges' report</a></p></div>
+    <div><!--draw-olas--><svg class="draw" viewBox="0 0 640 380" role="img" aria-label="Two stacks of ten bars. The contract holds 80 tokens. Its books say 90.">
+<rect class="d-solid" x="70" y="292" width="190" height="18"/><rect class="d-solid" x="70" y="268" width="190" height="18"/><rect class="d-solid" x="70" y="244" width="190" height="18"/><rect class="d-solid" x="70" y="220" width="190" height="18"/><rect class="d-solid" x="70" y="196" width="190" height="18"/><rect class="d-solid" x="70" y="172" width="190" height="18"/><rect class="d-solid" x="70" y="148" width="190" height="18"/><rect class="d-solid" x="70" y="124" width="190" height="18"/><rect class="d-none" x="71" y="101" width="188" height="16"/><rect class="d-none" x="71" y="77" width="188" height="16"/><rect class="d-solid" x="380" y="292" width="190" height="18"/><rect class="d-solid" x="380" y="268" width="190" height="18"/><rect class="d-solid" x="380" y="244" width="190" height="18"/><rect class="d-solid" x="380" y="220" width="190" height="18"/><rect class="d-solid" x="380" y="196" width="190" height="18"/><rect class="d-solid" x="380" y="172" width="190" height="18"/><rect class="d-solid" x="380" y="148" width="190" height="18"/><rect class="d-solid" x="380" y="124" width="190" height="18"/><rect class="d-green" x="380" y="100" width="190" height="18"/><rect class="d-none" x="381" y="77" width="188" height="16"/>
+<text class="d-num" x="70" y="58">80</text><text class="d-num" x="380" y="58">90</text>
+<text class="d-t" x="70" y="344">tokens really there</text><text class="d-t" x="380" y="344">what its books say</text>
+<path class="d-line" d="M272 109 H368" marker-end="none"/><path class="d-line" d="M356 99 L368 109 L356 119"/>
+</svg><!--/draw-olas--></div></article>
+  <article class="bug"><div class="bug__text"><h3>One liquidation, two prices</h3>
+    <p>The oracle price decides if you can be liquidated. A price the liquidator can push decides how much they take. In my worked example that is $2,200 more on a $100,000 debt.</p>
+    <p class="src">Fluid DEX v2, Medium. <a href="https://github.com/Yonkoo11/audit-portfolio/blob/main/findings/2026-01-fluid-dex-v2-d3-liquidation-pool-price.md">The writeup</a></p></div>
+    <div><!--draw-fluid--><svg class="draw" viewBox="0 0 640 380" role="img" aria-label="Two circles that should overlap. One is the oracle price. The other is the pool price, pushed away from it.">
+<circle class="d-ghost" cx="268" cy="170" r="108"/>
+<circle class="d-ring" cx="154" cy="170" r="108"/><circle class="d-ring d-greenring" cx="486" cy="170" r="108"/>
+<path class="d-line" d="M286 170 H360"/><path class="d-line" d="M346 158 L360 170 L346 182"/>
+<text class="d-mid" x="154" y="164">oracle</text><text class="d-mid" x="154" y="192">price</text>
+<text class="d-mid" x="486" y="164">pool</text><text class="d-mid" x="486" y="192">price</text>
+<text class="d-tc" x="154" y="326">decides if you</text><text class="d-tc" x="154" y="350">get liquidated</text>
+<text class="d-tc" x="486" y="326">decides how much</text><text class="d-tc" x="486" y="350">you lose</text>
+</svg><!--/draw-fluid--></div></article>
+  <article class="bug"><div class="bug__text"><h3>The guard read one word</h3>
+    <p>It checked whose address was in the message, not what the message did. That was enough to become the token's delegate and mint SAND to yourself. My replay mints 1,000,000.</p>
+    <p class="src">Sandbox on Base, a real hack from August that I replayed. <a href="https://github.com/Yonkoo11/quorum/blob/main/learn/sandbox-delegate-mint.md">The story</a></p></div>
+    <div><!--draw-sandbox--><svg class="draw" viewBox="0 0 640 380" role="img" aria-label="A message in two parts. The guard checked the address in the second part and never read the first part, which said: make me the delegate.">
+<rect class="d-green" x="30" y="130" width="330" height="96"/><rect class="d-box" x="361" y="131" width="248" height="94"/>
+<text class="d-ongreen" x="195" y="172">make this person</text><text class="d-ongreen" x="195" y="200">the delegate</text>
+<text class="d-mid" x="485" y="186">my address</text>
+<circle class="d-ring" cx="485" cy="178" r="108"/>
+<text class="d-tc" x="485" y="326">the guard</text><text class="d-tc" x="485" y="350">checked this</text>
+<text class="d-tc" x="195" y="326">nobody</text><text class="d-tc" x="195" y="350">checked this</text>
+<path class="d-line" d="M195 240 V296"/>
+</svg><!--/draw-sandbox--></div></article>
 </section>
 
-<button class="morph-cue" type="button" aria-label="See the numbers">
-  <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-  <span class="label morph-cue__text" data-a="The numbers" data-b="Back">The numbers</span>
-</button>
+<div id="record">
+<section class="part" id="accepted" aria-label="Accepted">
+  <div><h2><!--n-findings-->15<!--/n-findings--> bugs credited by contest judges</h2><ul class="list"><!--findings--><li><span class="what"><a href="https://code4rena.com/reports/2026-01-olas#h-05-insolvency-via-cross-service-reentrancy-in-stakingbase_withdraw">Reentrancy across two staked services: the contract pays out more than it holds</a></span><span class="who">Olas, Code4rena</span><span class="side">High</span></li>
+<li><span class="what"><a href="https://code4rena.com/audits/2026-04-k2/submissions/S-547">Self-liquidation skips seizing the collateral and leaves the debt with the reserve</a></span><span class="who">K2, Code4rena</span><span class="side">High</span></li>
+<li><span class="what"><a href="https://audits.sherlock.xyz/contests/1225/voting/389">Liquidation takes collateral at a pool price the liquidator can push</a></span><span class="who">Fluid DEX v2, Sherlock</span><span class="side">Medium</span></li>
+<li><span class="what"><a href="https://code4rena.com/reports/2026-01-olas#m-06-changeranges-silently-fails-when-price-is-out-of-tick-range-sending-all-liquidity-to-treasury-instead-of-creating-new-position">A rebalance that cannot open its new range sends all liquidity to the treasury</a></span><span class="who">Olas, Code4rena</span><span class="side">Medium</span></li>
+<li><span class="what"><a href="https://cantina.xyz/code/efb6f308-f13b-4110-aff8-0d67181608dd/findings/233">Finding 233, details private until the report is public</a></span><span class="who">Revert Finance, Cantina</span><span class="side">Medium</span></li>
+<li><span class="what"><a href="https://code4rena.com/@yonko">Details private until the report is public</a></span><span class="who">Chainlink Payment Abstraction V2, Code4rena</span><span class="side">Medium</span></li>
+<li><span class="what"><a href="https://code4rena.com/@yonko">Details private until the report is public</a></span><span class="who">Injective Peggy Bridge, Code4rena</span><span class="side">Medium</span></li>
+<li><span class="what"><a href="https://audits.sherlock.xyz/contests/1260/voting/1787">Finding 1787</a></span><span class="who">XRP Ledger, Sherlock</span><span class="side">Medium</span></li>
+<li><span class="what"><a href="https://audits.sherlock.xyz/contests/1260/voting/1786">Finding 1786</a></span><span class="who">XRP Ledger, Sherlock</span><span class="side">Low</span></li>
+<li><span class="what"><a href="https://github.com/Frankcastleauditor/Solana-Audit-Arena/issues/166">Finding 166, in a liquid staking program on Solana</a></span><span class="who">FrankSol, Solana Audit Arena</span><span class="side">Medium</span></li>
+<li><span class="what"><a href="https://codehawks.cyfrin.io/c/2026-07-battlechain-confidence-pools/results">Five Lows. The public results page shows no names, so this row rests on my own records</a></span><span class="who">BattleChain Confidence Pools, CodeHawks</span><span class="side">5 Low</span></li><!--/findings--></ul></div>
+  <div><h2><!--n-fixed-->5<!--/n-fixed--> bugs I reported that maintainers fixed</h2><ul class="list"><!--fixed--><li><span class="what"><a href="https://github.com/Merrymen-Labs/merrymen/issues/147">Anyone could take over another account&#x27;s emergency stop and trigger it for good</a></span><span class="who">Merrymen</span><span class="side">fixed</span></li>
+<li><span class="what"><a href="https://github.com/Altumptic/Noro/issues/203">ZEC sends were refused after the network upgrade</a></span><span class="who">Noro</span><span class="side">fixed</span></li>
+<li><span class="what"><a href="https://github.com/ZcashFoundation/zebra/issues/11895">The fuzz testing build was broken</a></span><span class="who">Zebra</span><span class="side">fixed</span></li>
+<li><span class="what"><a href="https://github.com/ZcashFoundation/zinder/issues/1010">A code check failed on Macs</a></span><span class="who">Zinder</span><span class="side">fixed</span></li>
+<li><span class="what"><a href="https://github.com/Michae2xl/openzcash/issues/304">The treasury feed was stuck</a></span><span class="who">OpenZcash</span><span class="side">fixed</span></li><!--/fixed--></ul></div>
+  <div><h2><!--n-replays-->4<!--/n-replays--> real hacks, replayed by a test you can run</h2><ul class="list"><!--replays--><li><span class="what"><a href="https://github.com/Yonkoo11/quorum/blob/main/prove/proofs/UnistreetLaunchpad.t.sol">Anyone could pull out every earlier launch&#x27;s liquidity</a></span><span class="who">Unistreet Launchpad</span><span class="side">0.0072 WETH</span></li>
+<li><span class="what"><a href="https://github.com/Yonkoo11/quorum/blob/main/prove/proofs/SandboxOFT.t.sol">Anyone could mint the token to themselves</a></span><span class="who">Sandbox, SAND on Base</span><span class="side">1,000,000 SAND</span></li>
+<li><span class="what"><a href="https://github.com/Yonkoo11/quorum/blob/main/prove/proofs/NewMarketTrading.t.sol">A wallet add-on let anyone trade away a user&#x27;s USDC</a></span><span class="who">New Market Trading, a Safe module for Squid</span><span class="side">712 USDC</span></li>
+<li><span class="what"><a href="https://github.com/Yonkoo11/quorum/blob/main/prove/proofs/GaslessReservoirEnabler.t.sol">Rebuilt before reading how the real attack was done</a></span><span class="who">GaslessReservoir</span><span class="side">0.836 WETH</span></li><!--/replays--></ul></div>
+  <div><h2><!--n-merged-->27<!--/n-merged--> changes merged by maintainers</h2><div class="list"><!--merged--><details><summary><span class="what">appliedzcash/appliedzcash.com</span><span class="side">7 merged</span></summary><ul><li><span class="what"><a href="https://github.com/appliedzcash/appliedzcash.com/pull/110">Add wishlist page: payment disclosure</a></span><span class="side">2026-12-08</span></li><li><span class="what"><a href="https://github.com/appliedzcash/appliedzcash.com/pull/112">Add wishlist page: shielded spending conditions</a></span><span class="side">2026-12-04</span></li><li><span class="what"><a href="https://github.com/appliedzcash/appliedzcash.com/pull/111">Add wishlist page: static address with OMR</a></span><span class="side">2026-12-02</span></li><li><span class="what"><a href="https://github.com/appliedzcash/appliedzcash.com/pull/106">Memo stones: the verifier limits the path to the leaf count</a></span><span class="side">2026-12-02</span></li><li><span class="what"><a href="https://github.com/appliedzcash/appliedzcash.com/pull/109">Pages workflow: give pages and id-token write to the deploy job only</a></span><span class="side">2026-12-01</span></li><li><span class="what"><a href="https://github.com/appliedzcash/appliedzcash.com/pull/108">Orders demo: reject a participant number or expiry height outside u32</a></span><span class="side">2026-12-01</span></li><li><span class="what"><a href="https://github.com/appliedzcash/appliedzcash.com/pull/107">Payment links: keep the URI when it is too long for a QR code</a></span><span class="side">2026-12-01</span></li></ul></details>
+<details><summary><span class="what">servil-software-factory/git-bolt</span><span class="side">7 merged</span></summary><ul><li><span class="what"><a href="https://github.com/servil-software-factory/git-bolt/pull/248">Compare actions as owner/repo again</a></span><span class="side">2026-12-27</span></li><li><span class="what"><a href="https://github.com/servil-software-factory/git-bolt/pull/247">What is left when a commit with a wrong stamp is already merged</a></span><span class="side">2026-12-26</span></li><li><span class="what"><a href="https://github.com/servil-software-factory/git-bolt/pull/245">A github.com URL with capitals names the same repository</a></span><span class="side">2026-12-25</span></li><li><span class="what"><a href="https://github.com/servil-software-factory/git-bolt/pull/241">A pin does not cover the actions a pinned action uses</a></span><span class="side">2026-12-25</span></li><li><span class="what"><a href="https://github.com/servil-software-factory/git-bolt/pull/240">A branch rename or copy does not go through the hook</a></span><span class="side">2026-12-25</span></li><li><span class="what"><a href="https://github.com/servil-software-factory/git-bolt/pull/204">Name the two switches past a damaged Notebook file</a></span><span class="side">2026-12-19</span></li><li><span class="what"><a href="https://github.com/servil-software-factory/git-bolt/pull/109">Fail closed with a recovery hint when the git-bolt binary is missing</a></span><span class="side">2026-12-13</span></li></ul></details>
+<details><summary><span class="what">zcashlabs/thus-spoke-zakura</span><span class="side">5 merged</span></summary><ul><li><span class="what"><a href="https://github.com/zcashlabs/thus-spoke-zakura/pull/408">End quietly when the reader closes the pipe</a></span><span class="side">2026-12-30</span></li><li><span class="what"><a href="https://github.com/zcashlabs/thus-spoke-zakura/pull/441">Mine treasury maturity blocks in mempool mode</a></span><span class="side">2026-11-01</span></li><li><span class="what"><a href="https://github.com/zcashlabs/thus-spoke-zakura/pull/398">Emit a sync event when lightwalletd reachability changes</a></span><span class="side">2026-10-27</span></li><li><span class="what"><a href="https://github.com/zcashlabs/thus-spoke-zakura/pull/401">Adopt unlabeled networks from v0.3.0 environments</a></span><span class="side">2026-10-18</span></li><li><span class="what"><a href="https://github.com/zcashlabs/thus-spoke-zakura/pull/397">Wait for the mined block hash, not its height, before scanning</a></span><span class="side">2026-10-18</span></li></ul></details>
+<details><summary><span class="what">OpenZeppelin/compact-contracts</span><span class="side">2 merged</span></summary><ul><li><span class="what"><a href="https://github.com/OpenZeppelin/compact-contracts/pull/676">Reject non-adjacent duplicate signers in EcdsaSignerManager</a></span><span class="side">2026-07-28</span></li><li><span class="what"><a href="https://github.com/OpenZeppelin/compact-contracts/pull/674">Run biome on full tree, not only --changed</a></span><span class="side">2026-07-14</span></li></ul></details>
+<details><summary><span class="what">zcashlabs/zcash-skills</span><span class="side">2 merged</span></summary><ul><li><span class="what"><a href="https://github.com/zcashlabs/zcash-skills/pull/17">Refresh the ths skills to thus-spoke-zakura c0edfb0</a></span><span class="side">2026-10-21</span></li><li><span class="what"><a href="https://github.com/zcashlabs/zcash-skills/pull/16">Correct the ZIP 218 budget scope and expiry default owner</a></span><span class="side">2026-10-21</span></li></ul></details>
+<details><summary><span class="what">CosmosPay/CosmosPay-Wallet</span><span class="side">1 merged</span></summary><ul><li><span class="what"><a href="https://github.com/CosmosPay/CosmosPay-Wallet/pull/203">Add NU8 so ZEC sends work again</a></span><span class="side">2026-12-22</span></li></ul></details>
+<details><summary><span class="what">DefiLlama/DefiLlama-Adapters</span><span class="side">1 merged</span></summary><ul><li><span class="what"><a href="https://github.com/DefiLlama/DefiLlama-Adapters/pull/22979">Count collateral held on Solana</a></span><span class="side">2026-12-28</span></li></ul></details>
+<details><summary><span class="what">NoirWallet/zcash-wallet-wasm</span><span class="side">1 merged</span></summary><ul><li><span class="what"><a href="https://github.com/NoirWallet/zcash-wallet-wasm/pull/42">Return no wallet summary when the wallet has no account</a></span><span class="side">2026-12-06</span></li></ul></details>
+<details><summary><span class="what">NousResearch/hermes-agent</span><span class="side">1 merged</span></summary><ul><li><span class="what"><a href="https://github.com/NousResearch/hermes-agent/pull/153994">Add taster plugin</a></span><span class="side">2026-11-12</span></li></ul></details><!--/merged--></div></div>
+</section>
+<section class="part" id="waiting" aria-label="Waiting"><h2>No answer yet</h2><ul class="list"><!--waiting--><li><span class="what">Private bug reports. No names until they are fixed</span><span class="who">Two projects</span><span class="side">2 reports</span></li>
+<li><span class="what">One bug bounty report, not decided yet</span><span class="who">Immunefi</span><span class="side">1 report</span></li>
+<li><span class="what"><a href="https://github.com/jpgonzalezra/lightwalletd-rs/pull/38">Parse mainnet blocks after NU7 and NU8</a></span><span class="who">jpgonzalezra/lightwalletd-rs</span><span class="side">2026-12-30</span></li>
+<li><span class="what"><a href="https://github.com/NoirWallet/noir-wallet/pull/395">Refuse a Zcash restore height past the latest block</a></span><span class="who">NoirWallet/noir-wallet</span><span class="side">2026-12-29</span></li>
+<li><span class="what"><a href="https://github.com/NoirWallet/noir-wallet/pull/394">Refuse sending a token to its own contract</a></span><span class="who">NoirWallet/noir-wallet</span><span class="side">2026-12-29</span></li>
+<li><span class="what"><a href="https://github.com/zakura-core/zakura/pull/3194">Allow empty lockbox disbursements at NU6.1 activation on Regtest</a></span><span class="who">zakura-core/zakura</span><span class="side">2026-12-29</span></li>
+<li><span class="what"><a href="https://github.com/NoirWallet/noir-wallet/pull/393">Refuse mistyped EVM addresses before sending</a></span><span class="who">NoirWallet/noir-wallet</span><span class="side">2026-12-29</span></li>
+<li><span class="what"><a href="https://github.com/BankrBot/skills/pull/975">Move the Morpho recipe to the Read API before GraphQL shuts down</a></span><span class="who">BankrBot/skills</span><span class="side">2026-12-28</span></li>
+<li><span class="what"><a href="https://github.com/tradingstrategy-ai/web3-ethereum-defi/pull/1942">Look up Morpho warnings on Monad, Arc and other newer chains</a></span><span class="who">tradingstrategy-ai/web3-ethereum-defi</span><span class="side">2026-12-28</span></li>
+<li><span class="what"><a href="https://github.com/nerdcash/zcash-payment-service/pull/102">Upgrade Zcash crates for NU8 so mempool payments are detected</a></span><span class="who">nerdcash/zcash-payment-service</span><span class="side">2026-12-28</span></li>
+<li><span class="what"><a href="https://github.com/enzonotario/argentinadatos.com/pull/46">Leer el rendimiento de Morpho desde la API REST</a></span><span class="who">enzonotario/argentinadatos.com</span><span class="side">2026-12-28</span></li>
+<li><span class="what"><a href="https://github.com/beefyfinance/beefy-api/pull/2003">Read vault APYs from the REST API before GraphQL shuts down</a></span><span class="who">beefyfinance/beefy-api</span><span class="side">2026-12-28</span></li>
+<li><span class="what"><a href="https://github.com/atomicman57/naija-state-local-government/pull/24">Correct the last wrong LGA entries</a></span><span class="who">atomicman57/naija-state-local-government</span><span class="side">2026-12-27</span></li>
+<li><span class="what"><a href="https://github.com/x402-foundation/x402/pull/4884">Don&#x27;t turn a -0.5 price into 0.5</a></span><span class="who">x402-foundation/x402</span><span class="side">2026-12-23</span></li>
+<li><span class="what"><a href="https://github.com/paradigmxyz/cryo/pull/263">Support Erigon traces without creationMethod</a></span><span class="who">paradigmxyz/cryo</span><span class="side">2026-08-18</span></li>
+<li><span class="what"><a href="https://github.com/foundry-rs/forge-std/pull/888">Enable packed slots when dealing token balances</a></span><span class="who">foundry-rs/forge-std</span><span class="side">2026-07-11</span></li><!--/waiting--></ul></section>
+<section class="part" id="refused" aria-label="Turned down"><h2>They said no, or I was wrong</h2><ul class="list"><!--refused--><li><span class="what">Eight more reports, none credited</span><span class="who">K2, Code4rena</span><span class="side">8 reports</span></li>
+<li><span class="what">Three I withdrew, two were known or by design</span><span class="who">XRP Ledger, Sherlock</span><span class="side">5 reports</span></li>
+<li><span class="what">One was intended behaviour, one was out of scope</span><span class="who">Immunefi</span><span class="side">2 reports</span></li>
+<li><span class="what">One report, not accepted</span><span class="who">HackenProof</span><span class="side">1 report</span></li>
+<li><span class="what">One report in September, ruled invalid</span><span class="who">Solana Audit Arena</span><span class="side">1 report</span></li>
+<li><span class="what">Someone else reported the same bug first</span><span class="who">Polymarket, Cantina</span><span class="side">1 report</span></li>
+<li><span class="what"><a href="https://github.com/blueokanna/HexWallet/pull/1">ZEC: sign for NU8 so mainnet sends work again</a></span><span class="who">blueokanna/HexWallet</span><span class="side">2026-12-30</span></li>
+<li><span class="what"><a href="https://github.com/DefiLlama/DefiLlama-Adapters/pull/22988">Count bridge contracts on all listed chains</a></span><span class="who">DefiLlama/DefiLlama-Adapters</span><span class="side">2026-12-28</span></li>
+<li><span class="what"><a href="https://github.com/OpenZeppelin/ui-builder/pull/409">Use managed stable version when rc dist-tag is stale (#407)</a></span><span class="who">OpenZeppelin/ui-builder</span><span class="side">2026-12-18</span></li>
+<li><span class="what"><a href="https://github.com/OpenZeppelin/openzeppelin-contracts/pull/6640">Document duplicate action constraint in GovernorTimelockCompound</a></span><span class="who">OpenZeppelin/openzeppelin-contracts</span><span class="side">2026-11-02</span></li>
+<li><span class="what"><a href="https://github.com/zcashlabs/thus-spoke-zakura/pull/440">Key the lost-reply mining fake on the generate call</a></span><span class="who">zcashlabs/thus-spoke-zakura</span><span class="side">2026-10-26</span></li>
+<li><span class="what"><a href="https://github.com/zcashlabs/thus-spoke-zakura/pull/403">Pass the json flag in the updater symlink test</a></span><span class="who">zcashlabs/thus-spoke-zakura</span><span class="side">2026-10-18</span></li>
+<li><span class="what"><a href="https://github.com/hiero-ledger/hiero-contracts/pull/131">Correct isAuthorizedRaw return type from (int64,bool) to (bool)</a></span><span class="who">hiero-ledger/hiero-contracts</span><span class="side">2026-08-21</span></li>
+<li><span class="what"><a href="https://github.com/foundry-rs/forge-std/pull/887">Find string/bytes slots (dynamic ABI returns)</a></span><span class="who">foundry-rs/forge-std</span><span class="side">2026-07-26</span></li><!--/refused--></ul></section>
 
 </div>
+</div>
+</div>
+
+<section class="how" id="how" aria-labelledby="h-how"><div class="wrap">
+  <h2 id="h-how">If you get a report from me</h2>
+  <ul>
+    <li>You hear about it first, in private.</li>
+    <li>You get 90 days to fix it before I write about it, and I tell you before I do.</li>
+    <li>You get every detail without paying.</li>
+    <li>Questions go to <a href="https://x.com/soligxbt">@soligxbt on X</a> or <a href="https://github.com/Yonkoo11">Yonkoo11 on GitHub</a>. On audit sites I am yonko.</li>
+  </ul>
+</div></section>
+
+<section class="last wrap" id="tool">
+  <div><h2>The tool</h2>
+    <p>Quorum began in September as a bug scanner, and it still runs. It writes an exploit against a copy of the chain and drops the bug if the exploit takes nothing.</p>
+    <p><a href="./start/">Run it</a>, read <a href="./lenses/">how it reads code</a>, or see <a href="https://github.com/Yonkoo11/quorum/blob/main/bench/MODERN.md">what it misses</a>.</p></div>
+  <div><h2>The token</h2>
+    <p>A QUORUM token has existed since September 2026. Nothing on this page needs it, and it is never part of a bug report.</p>
+    <p class="fine">Record read <!--read-->2026-12-31<!--/read-->. Open bug reports on GitHub are not in the waiting count yet. <a href="https://github.com/Yonkoo11/quorum">The code behind this page</a></p></div>
+</section>
 </main>
 </body>
 </html>

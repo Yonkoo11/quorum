@@ -1,0 +1,9 @@
+<svg class="draw" viewBox="0 0 640 380" role="img" aria-label="An emergency stop. The name on it is the first caller's, not the account owner's.">
+<rect class="d-frame" x="40" y="62" width="300" height="236"/>
+<text class="d-mid" x="190" y="108">your emergency stop</text>
+<rect class="d-green" x="64" y="134" width="252" height="66"/><text class="d-ongreen" x="190" y="175">owner: first caller</text>
+<text class="d-tc" x="190" y="250">halt: only the owner</text>
+<circle class="d-ring" cx="506" cy="180" r="92"/><text class="d-mid" x="506" y="188">you</text>
+<path class="d-line" d="M346 180 H398"/><path class="d-line" d="M362 160 L382 200 M382 160 L362 200"/>
+<text class="d-tc" x="506" y="326">locked out</text>
+</svg>

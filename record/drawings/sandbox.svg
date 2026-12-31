@@ -1,0 +1,9 @@
+<svg class="draw" viewBox="0 0 640 380" role="img" aria-label="A message in two parts. The guard checked the address in the second part and never read the first part, which said: make me the delegate.">
+<rect class="d-green" x="30" y="130" width="330" height="96"/><rect class="d-box" x="361" y="131" width="248" height="94"/>
+<text class="d-ongreen" x="195" y="172">make this person</text><text class="d-ongreen" x="195" y="200">the delegate</text>
+<text class="d-mid" x="485" y="186">my address</text>
+<circle class="d-ring" cx="485" cy="178" r="108"/>
+<text class="d-tc" x="485" y="326">the guard</text><text class="d-tc" x="485" y="350">checked this</text>
+<text class="d-tc" x="195" y="326">nobody</text><text class="d-tc" x="195" y="350">checked this</text>
+<path class="d-line" d="M195 240 V296"/>
+</svg>

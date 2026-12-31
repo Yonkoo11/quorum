@@ -1,0 +1,38 @@
+{
+  "olas": {
+    "h": "Paid twice.\nWritten down once.",
+    "p": "Close two staked services inside one call and the second payment vanishes from the books.",
+    "f": "Olas. High, credited by Code4rena judges. Example numbers.",
+    "draw": "olas"
+  },
+  "sandbox": {
+    "h": "The guard read\none word.",
+    "p": "It checked whose address was in the message. It never checked what the message did.",
+    "f": "Sandbox (SAND) on Base, hacked in August 2026. Replayed in a test.",
+    "draw": "sandbox",
+    "dark": true
+  },
+  "fluid": {
+    "h": "One liquidation.\nTwo prices.",
+    "p": "The person liquidating you could push the price that set how much they took.",
+    "f": "Fluid DEX v2. Medium, credited by Sherlock judges.",
+    "draw": "fluid"
+  },
+  "unistreet": {
+    "h": "One call took\nsomeone else's pool.",
+    "p": "The launchpad held every pool and ran whatever instructions the caller sent.",
+    "f": "Unistreet Launchpad, hacked in August 2026. Replayed in a test.",
+    "draw": "unistreet"
+  },
+  "record": {
+    "h": "It counts when\nsomeone else agrees.",
+    "f": "Reports and fixes sent in 2026. Read 31 December.",
+    "record": true
+  },
+  "merrymen": {
+    "h": "Anyone could own\nyour off switch.",
+    "p": "The first person to call it became the owner of your account's emergency stop.",
+    "f": "Merrymen. Reported in September, fixed in November 2026.",
+    "draw": "merrymen"
+  }
+}

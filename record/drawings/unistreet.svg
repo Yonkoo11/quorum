@@ -1,0 +1,5 @@
+<svg class="draw" viewBox="0 0 640 380" role="img" aria-label="Fifteen pools inside one contract. Any caller can take one out.">
+<rect class="d-frame" x="42" y="42" width="404" height="252"/><circle class="d-solid" cx="92" cy="92" r="26"/><circle class="d-solid" cx="168" cy="92" r="26"/><circle class="d-solid" cx="244" cy="92" r="26"/><circle class="d-solid" cx="320" cy="92" r="26"/><circle class="d-solid" cx="396" cy="92" r="26"/><circle class="d-solid" cx="92" cy="168" r="26"/><circle class="d-solid" cx="168" cy="168" r="26"/><circle class="d-solid" cx="244" cy="168" r="26"/><circle class="d-solid" cx="320" cy="168" r="26"/><circle class="d-green" cx="396" cy="168" r="26"/><circle class="d-solid" cx="92" cy="244" r="26"/><circle class="d-solid" cx="168" cy="244" r="26"/><circle class="d-solid" cx="244" cy="244" r="26"/><circle class="d-solid" cx="320" cy="244" r="26"/><circle class="d-solid" cx="396" cy="244" r="26"/>
+<path class="d-line" d="M430 168 H560"/><path class="d-line" d="M546 156 L560 168 L546 180"/>
+<text class="d-t" x="42" y="334">one contract holds every pool</text><text class="d-t" x="478" y="140">any caller</text>
+</svg>

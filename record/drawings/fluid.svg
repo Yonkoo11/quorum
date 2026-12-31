@@ -1,0 +1,9 @@
+<svg class="draw" viewBox="0 0 640 380" role="img" aria-label="Two circles that should overlap. One is the oracle price. The other is the pool price, pushed away from it.">
+<circle class="d-ghost" cx="268" cy="170" r="108"/>
+<circle class="d-ring" cx="154" cy="170" r="108"/><circle class="d-ring d-greenring" cx="486" cy="170" r="108"/>
+<path class="d-line" d="M286 170 H360"/><path class="d-line" d="M346 158 L360 170 L346 182"/>
+<text class="d-mid" x="154" y="164">oracle</text><text class="d-mid" x="154" y="192">price</text>
+<text class="d-mid" x="486" y="164">pool</text><text class="d-mid" x="486" y="192">price</text>
+<text class="d-tc" x="154" y="326">decides if you</text><text class="d-tc" x="154" y="350">get liquidated</text>
+<text class="d-tc" x="486" y="326">decides how much</text><text class="d-tc" x="486" y="350">you lose</text>
+</svg>

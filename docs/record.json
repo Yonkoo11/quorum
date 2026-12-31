@@ -1,0 +1,714 @@
+{
+ "read": "2026-12-31",
+ "totals": {
+  "accepted": 51,
+  "waiting": 17,
+  "refused": 26,
+  "merged": 27,
+  "findings": 15,
+  "fixed": 5,
+  "replays": 4
+ },
+ "entries": [
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Parse mainnet blocks after NU7 and NU8",
+   "where": "jpgonzalezra/lightwalletd-rs",
+   "url": "https://github.com/jpgonzalezra/lightwalletd-rs/pull/38",
+   "date": "2026-12-30",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Refuse a Zcash restore height past the latest block",
+   "where": "NoirWallet/noir-wallet",
+   "url": "https://github.com/NoirWallet/noir-wallet/pull/395",
+   "date": "2026-12-29",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Refuse sending a token to its own contract",
+   "where": "NoirWallet/noir-wallet",
+   "url": "https://github.com/NoirWallet/noir-wallet/pull/394",
+   "date": "2026-12-29",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Allow empty lockbox disbursements at NU6.1 activation on Regtest",
+   "where": "zakura-core/zakura",
+   "url": "https://github.com/zakura-core/zakura/pull/3194",
+   "date": "2026-12-29",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Refuse mistyped EVM addresses before sending",
+   "where": "NoirWallet/noir-wallet",
+   "url": "https://github.com/NoirWallet/noir-wallet/pull/393",
+   "date": "2026-12-29",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Move the Morpho recipe to the Read API before GraphQL shuts down",
+   "where": "BankrBot/skills",
+   "url": "https://github.com/BankrBot/skills/pull/975",
+   "date": "2026-12-28",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Look up Morpho warnings on Monad, Arc and other newer chains",
+   "where": "tradingstrategy-ai/web3-ethereum-defi",
+   "url": "https://github.com/tradingstrategy-ai/web3-ethereum-defi/pull/1942",
+   "date": "2026-12-28",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Upgrade Zcash crates for NU8 so mempool payments are detected",
+   "where": "nerdcash/zcash-payment-service",
+   "url": "https://github.com/nerdcash/zcash-payment-service/pull/102",
+   "date": "2026-12-28",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Leer el rendimiento de Morpho desde la API REST",
+   "where": "enzonotario/argentinadatos.com",
+   "url": "https://github.com/enzonotario/argentinadatos.com/pull/46",
+   "date": "2026-12-28",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "refused",
+   "what": "Count bridge contracts on all listed chains",
+   "where": "DefiLlama/DefiLlama-Adapters",
+   "url": "https://github.com/DefiLlama/DefiLlama-Adapters/pull/22988",
+   "date": "2026-12-28",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Read vault APYs from the REST API before GraphQL shuts down",
+   "where": "beefyfinance/beefy-api",
+   "url": "https://github.com/beefyfinance/beefy-api/pull/2003",
+   "date": "2026-12-28",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Correct the last wrong LGA entries",
+   "where": "atomicman57/naija-state-local-government",
+   "url": "https://github.com/atomicman57/naija-state-local-government/pull/24",
+   "date": "2026-12-27",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Count collateral held on Solana",
+   "where": "DefiLlama/DefiLlama-Adapters",
+   "url": "https://github.com/DefiLlama/DefiLlama-Adapters/pull/22979",
+   "date": "2026-12-28",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "refused",
+   "what": "ZEC: sign for NU8 so mainnet sends work again",
+   "where": "blueokanna/HexWallet",
+   "url": "https://github.com/blueokanna/HexWallet/pull/1",
+   "date": "2026-12-30",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Compare actions as owner/repo again",
+   "where": "servil-software-factory/git-bolt",
+   "url": "https://github.com/servil-software-factory/git-bolt/pull/248",
+   "date": "2026-12-27",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "What is left when a commit with a wrong stamp is already merged",
+   "where": "servil-software-factory/git-bolt",
+   "url": "https://github.com/servil-software-factory/git-bolt/pull/247",
+   "date": "2026-12-26",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "A github.com URL with capitals names the same repository",
+   "where": "servil-software-factory/git-bolt",
+   "url": "https://github.com/servil-software-factory/git-bolt/pull/245",
+   "date": "2026-12-25",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "A pin does not cover the actions a pinned action uses",
+   "where": "servil-software-factory/git-bolt",
+   "url": "https://github.com/servil-software-factory/git-bolt/pull/241",
+   "date": "2026-12-25",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "A branch rename or copy does not go through the hook",
+   "where": "servil-software-factory/git-bolt",
+   "url": "https://github.com/servil-software-factory/git-bolt/pull/240",
+   "date": "2026-12-25",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Don't turn a -0.5 price into 0.5",
+   "where": "x402-foundation/x402",
+   "url": "https://github.com/x402-foundation/x402/pull/4884",
+   "date": "2026-12-23",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Add NU8 so ZEC sends work again",
+   "where": "CosmosPay/CosmosPay-Wallet",
+   "url": "https://github.com/CosmosPay/CosmosPay-Wallet/pull/203",
+   "date": "2026-12-22",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Name the two switches past a damaged Notebook file",
+   "where": "servil-software-factory/git-bolt",
+   "url": "https://github.com/servil-software-factory/git-bolt/pull/204",
+   "date": "2026-12-19",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Fail closed with a recovery hint when the git-bolt binary is missing",
+   "where": "servil-software-factory/git-bolt",
+   "url": "https://github.com/servil-software-factory/git-bolt/pull/109",
+   "date": "2026-12-13",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Return no wallet summary when the wallet has no account",
+   "where": "NoirWallet/zcash-wallet-wasm",
+   "url": "https://github.com/NoirWallet/zcash-wallet-wasm/pull/42",
+   "date": "2026-12-06",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Add wishlist page: shielded spending conditions",
+   "where": "appliedzcash/appliedzcash.com",
+   "url": "https://github.com/appliedzcash/appliedzcash.com/pull/112",
+   "date": "2026-12-04",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Add wishlist page: static address with OMR",
+   "where": "appliedzcash/appliedzcash.com",
+   "url": "https://github.com/appliedzcash/appliedzcash.com/pull/111",
+   "date": "2026-12-02",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Add wishlist page: payment disclosure",
+   "where": "appliedzcash/appliedzcash.com",
+   "url": "https://github.com/appliedzcash/appliedzcash.com/pull/110",
+   "date": "2026-12-08",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Pages workflow: give pages and id-token write to the deploy job only",
+   "where": "appliedzcash/appliedzcash.com",
+   "url": "https://github.com/appliedzcash/appliedzcash.com/pull/109",
+   "date": "2026-12-01",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Orders demo: reject a participant number or expiry height outside u32",
+   "where": "appliedzcash/appliedzcash.com",
+   "url": "https://github.com/appliedzcash/appliedzcash.com/pull/108",
+   "date": "2026-12-01",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Payment links: keep the URI when it is too long for a QR code",
+   "where": "appliedzcash/appliedzcash.com",
+   "url": "https://github.com/appliedzcash/appliedzcash.com/pull/107",
+   "date": "2026-12-01",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Memo stones: the verifier limits the path to the leaf count",
+   "where": "appliedzcash/appliedzcash.com",
+   "url": "https://github.com/appliedzcash/appliedzcash.com/pull/106",
+   "date": "2026-12-02",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Add taster plugin",
+   "where": "NousResearch/hermes-agent",
+   "url": "https://github.com/NousResearch/hermes-agent/pull/153994",
+   "date": "2026-11-12",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Mine treasury maturity blocks in mempool mode",
+   "where": "zcashlabs/thus-spoke-zakura",
+   "url": "https://github.com/zcashlabs/thus-spoke-zakura/pull/441",
+   "date": "2026-11-01",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "refused",
+   "what": "Key the lost-reply mining fake on the generate call",
+   "where": "zcashlabs/thus-spoke-zakura",
+   "url": "https://github.com/zcashlabs/thus-spoke-zakura/pull/440",
+   "date": "2026-10-26",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Refresh the ths skills to thus-spoke-zakura c0edfb0",
+   "where": "zcashlabs/zcash-skills",
+   "url": "https://github.com/zcashlabs/zcash-skills/pull/17",
+   "date": "2026-10-21",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Correct the ZIP 218 budget scope and expiry default owner",
+   "where": "zcashlabs/zcash-skills",
+   "url": "https://github.com/zcashlabs/zcash-skills/pull/16",
+   "date": "2026-10-21",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "End quietly when the reader closes the pipe",
+   "where": "zcashlabs/thus-spoke-zakura",
+   "url": "https://github.com/zcashlabs/thus-spoke-zakura/pull/408",
+   "date": "2026-12-30",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "refused",
+   "what": "Pass the json flag in the updater symlink test",
+   "where": "zcashlabs/thus-spoke-zakura",
+   "url": "https://github.com/zcashlabs/thus-spoke-zakura/pull/403",
+   "date": "2026-10-18",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Adopt unlabeled networks from v0.3.0 environments",
+   "where": "zcashlabs/thus-spoke-zakura",
+   "url": "https://github.com/zcashlabs/thus-spoke-zakura/pull/401",
+   "date": "2026-10-18",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Emit a sync event when lightwalletd reachability changes",
+   "where": "zcashlabs/thus-spoke-zakura",
+   "url": "https://github.com/zcashlabs/thus-spoke-zakura/pull/398",
+   "date": "2026-10-27",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Wait for the mined block hash, not its height, before scanning",
+   "where": "zcashlabs/thus-spoke-zakura",
+   "url": "https://github.com/zcashlabs/thus-spoke-zakura/pull/397",
+   "date": "2026-10-18",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Support Erigon traces without creationMethod",
+   "where": "paradigmxyz/cryo",
+   "url": "https://github.com/paradigmxyz/cryo/pull/263",
+   "date": "2026-08-18",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "refused",
+   "what": "Use managed stable version when rc dist-tag is stale (#407)",
+   "where": "OpenZeppelin/ui-builder",
+   "url": "https://github.com/OpenZeppelin/ui-builder/pull/409",
+   "date": "2026-12-18",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "refused",
+   "what": "Document duplicate action constraint in GovernorTimelockCompound",
+   "where": "OpenZeppelin/openzeppelin-contracts",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/pull/6640",
+   "date": "2026-11-02",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "refused",
+   "what": "Correct isAuthorizedRaw return type from (int64,bool) to (bool)",
+   "where": "hiero-ledger/hiero-contracts",
+   "url": "https://github.com/hiero-ledger/hiero-contracts/pull/131",
+   "date": "2026-08-21",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Reject non-adjacent duplicate signers in EcdsaSignerManager",
+   "where": "OpenZeppelin/compact-contracts",
+   "url": "https://github.com/OpenZeppelin/compact-contracts/pull/676",
+   "date": "2026-07-28",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "waiting",
+   "what": "Enable packed slots when dealing token balances",
+   "where": "foundry-rs/forge-std",
+   "url": "https://github.com/foundry-rs/forge-std/pull/888",
+   "date": "2026-07-11",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "accepted",
+   "what": "Run biome on full tree, not only --changed",
+   "where": "OpenZeppelin/compact-contracts",
+   "url": "https://github.com/OpenZeppelin/compact-contracts/pull/674",
+   "date": "2026-07-14",
+   "count": 1
+  },
+  {
+   "kind": "pull",
+   "state": "refused",
+   "what": "Find string/bytes slots (dynamic ABI returns)",
+   "where": "foundry-rs/forge-std",
+   "url": "https://github.com/foundry-rs/forge-std/pull/887",
+   "date": "2026-07-26",
+   "count": 1
+  },
+  {
+   "count": 1,
+   "what": "Reentrancy across two staked services: the contract pays out more than it holds",
+   "where": "Olas",
+   "judge": "Code4rena",
+   "severity": "High",
+   "date": "2026-01",
+   "url": "https://code4rena.com/reports/2026-01-olas#h-05-insolvency-via-cross-service-reentrancy-in-stakingbase_withdraw",
+   "kind": "finding",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "Self-liquidation skips seizing the collateral and leaves the debt with the reserve",
+   "where": "K2",
+   "judge": "Code4rena",
+   "severity": "High",
+   "date": "2026-04",
+   "url": "https://code4rena.com/audits/2026-04-k2/submissions/S-547",
+   "kind": "finding",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "Liquidation takes collateral at a pool price the liquidator can push",
+   "where": "Fluid DEX v2",
+   "judge": "Sherlock",
+   "severity": "Medium",
+   "date": "2026-01",
+   "url": "https://audits.sherlock.xyz/contests/1225/voting/389",
+   "kind": "finding",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "A rebalance that cannot open its new range sends all liquidity to the treasury",
+   "where": "Olas",
+   "judge": "Code4rena",
+   "severity": "Medium",
+   "date": "2026-01",
+   "url": "https://code4rena.com/reports/2026-01-olas#m-06-changeranges-silently-fails-when-price-is-out-of-tick-range-sending-all-liquidity-to-treasury-instead-of-creating-new-position",
+   "kind": "finding",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "Finding 233, details private until the report is public",
+   "where": "Revert Finance",
+   "judge": "Cantina",
+   "severity": "Medium",
+   "date": "2026-03",
+   "url": "https://cantina.xyz/code/efb6f308-f13b-4110-aff8-0d67181608dd/findings/233",
+   "kind": "finding",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "Details private until the report is public",
+   "where": "Chainlink Payment Abstraction V2",
+   "judge": "Code4rena",
+   "severity": "Medium",
+   "date": "2026-03",
+   "url": "https://code4rena.com/@yonko",
+   "kind": "finding",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "Details private until the report is public",
+   "where": "Injective Peggy Bridge",
+   "judge": "Code4rena",
+   "severity": "Medium",
+   "date": "2026-02",
+   "url": "https://code4rena.com/@yonko",
+   "kind": "finding",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "Finding 1787",
+   "where": "XRP Ledger",
+   "judge": "Sherlock",
+   "severity": "Medium",
+   "date": "2026-04",
+   "url": "https://audits.sherlock.xyz/contests/1260/voting/1787",
+   "kind": "finding",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "Finding 1786",
+   "where": "XRP Ledger",
+   "judge": "Sherlock",
+   "severity": "Low",
+   "date": "2026-04",
+   "url": "https://audits.sherlock.xyz/contests/1260/voting/1786",
+   "kind": "finding",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "Finding 166, in a liquid staking program on Solana",
+   "where": "FrankSol",
+   "judge": "Solana Audit Arena",
+   "severity": "Medium",
+   "date": "2026-05",
+   "url": "https://github.com/Frankcastleauditor/Solana-Audit-Arena/issues/166",
+   "kind": "finding",
+   "state": "accepted"
+  },
+  {
+   "count": 5,
+   "what": "Five Lows. The public results page shows no names, so this row rests on my own records",
+   "where": "BattleChain Confidence Pools",
+   "judge": "CodeHawks",
+   "severity": "Low",
+   "date": "2026-07",
+   "own_records": true,
+   "url": "https://codehawks.cyfrin.io/c/2026-07-battlechain-confidence-pools/results",
+   "kind": "finding",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "Anyone could take over another account's emergency stop and trigger it for good",
+   "where": "Merrymen",
+   "side": "fixed",
+   "url": "https://github.com/Merrymen-Labs/merrymen/issues/147",
+   "kind": "fixed",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "ZEC sends were refused after the network upgrade",
+   "where": "Noro",
+   "side": "fixed",
+   "url": "https://github.com/Altumptic/Noro/issues/203",
+   "kind": "fixed",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "The fuzz testing build was broken",
+   "where": "Zebra",
+   "side": "fixed",
+   "url": "https://github.com/ZcashFoundation/zebra/issues/11895",
+   "kind": "fixed",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "A code check failed on Macs",
+   "where": "Zinder",
+   "side": "fixed",
+   "url": "https://github.com/ZcashFoundation/zinder/issues/1010",
+   "kind": "fixed",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "The treasury feed was stuck",
+   "where": "OpenZcash",
+   "side": "fixed",
+   "url": "https://github.com/Michae2xl/openzcash/issues/304",
+   "kind": "fixed",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "Anyone could pull out every earlier launch's liquidity",
+   "where": "Unistreet Launchpad",
+   "result": "0.0072 WETH",
+   "url": "https://github.com/Yonkoo11/quorum/blob/main/prove/proofs/UnistreetLaunchpad.t.sol",
+   "kind": "replay",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "Anyone could mint the token to themselves",
+   "where": "Sandbox, SAND on Base",
+   "result": "1,000,000 SAND",
+   "url": "https://github.com/Yonkoo11/quorum/blob/main/prove/proofs/SandboxOFT.t.sol",
+   "kind": "replay",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "A wallet add-on let anyone trade away a user's USDC",
+   "where": "New Market Trading, a Safe module for Squid",
+   "result": "712 USDC",
+   "url": "https://github.com/Yonkoo11/quorum/blob/main/prove/proofs/NewMarketTrading.t.sol",
+   "kind": "replay",
+   "state": "accepted"
+  },
+  {
+   "count": 1,
+   "what": "Rebuilt before reading how the real attack was done",
+   "where": "GaslessReservoir",
+   "result": "0.836 WETH",
+   "url": "https://github.com/Yonkoo11/quorum/blob/main/prove/proofs/GaslessReservoirEnabler.t.sol",
+   "kind": "replay",
+   "state": "accepted"
+  },
+  {
+   "count": 2,
+   "what": "Private bug reports. No names until they are fixed",
+   "where": "Two projects",
+   "kind": "report",
+   "state": "waiting"
+  },
+  {
+   "count": 1,
+   "what": "One bug bounty report, not decided yet",
+   "where": "Immunefi",
+   "kind": "report",
+   "state": "waiting"
+  },
+  {
+   "count": 8,
+   "what": "Eight more reports, none credited",
+   "where": "K2, Code4rena",
+   "kind": "report",
+   "state": "refused"
+  },
+  {
+   "count": 5,
+   "what": "Three I withdrew, two were known or by design",
+   "where": "XRP Ledger, Sherlock",
+   "kind": "report",
+   "state": "refused"
+  },
+  {
+   "count": 2,
+   "what": "One was intended behaviour, one was out of scope",
+   "where": "Immunefi",
+   "kind": "report",
+   "state": "refused"
+  },
+  {
+   "count": 1,
+   "what": "One report, not accepted",
+   "where": "HackenProof",
+   "kind": "report",
+   "state": "refused"
+  },
+  {
+   "count": 1,
+   "what": "One report in September, ruled invalid",
+   "where": "Solana Audit Arena",
+   "kind": "report",
+   "state": "refused"
+  },
+  {
+   "count": 1,
+   "what": "Someone else reported the same bug first",
+   "where": "Polymarket, Cantina",
+   "kind": "report",
+   "state": "refused"
+  }
+ ]
+}

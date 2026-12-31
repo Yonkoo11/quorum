@@ -1,0 +1,207 @@
+{
+  "read": "2026-12-31",
+  "findings": [
+    {
+      "what": "Reentrancy across two staked services: the contract pays out more than it holds",
+      "where": "Olas",
+      "judge": "Code4rena",
+      "severity": "High",
+      "count": 1,
+      "date": "2026-01",
+      "url": "https://code4rena.com/reports/2026-01-olas#h-05-insolvency-via-cross-service-reentrancy-in-stakingbase_withdraw"
+    },
+    {
+      "what": "Self-liquidation skips seizing the collateral and leaves the debt with the reserve",
+      "where": "K2",
+      "judge": "Code4rena",
+      "severity": "High",
+      "count": 1,
+      "date": "2026-04",
+      "url": "https://code4rena.com/audits/2026-04-k2/submissions/S-547"
+    },
+    {
+      "what": "Liquidation takes collateral at a pool price the liquidator can push",
+      "where": "Fluid DEX v2",
+      "judge": "Sherlock",
+      "severity": "Medium",
+      "count": 1,
+      "date": "2026-01",
+      "url": "https://audits.sherlock.xyz/contests/1225/voting/389"
+    },
+    {
+      "what": "A rebalance that cannot open its new range sends all liquidity to the treasury",
+      "where": "Olas",
+      "judge": "Code4rena",
+      "severity": "Medium",
+      "count": 1,
+      "date": "2026-01",
+      "url": "https://code4rena.com/reports/2026-01-olas#m-06-changeranges-silently-fails-when-price-is-out-of-tick-range-sending-all-liquidity-to-treasury-instead-of-creating-new-position"
+    },
+    {
+      "what": "Finding 233, details private until the report is public",
+      "where": "Revert Finance",
+      "judge": "Cantina",
+      "severity": "Medium",
+      "count": 1,
+      "date": "2026-03",
+      "url": "https://cantina.xyz/code/efb6f308-f13b-4110-aff8-0d67181608dd/findings/233"
+    },
+    {
+      "what": "Details private until the report is public",
+      "where": "Chainlink Payment Abstraction V2",
+      "judge": "Code4rena",
+      "severity": "Medium",
+      "count": 1,
+      "date": "2026-03",
+      "url": "https://code4rena.com/@yonko"
+    },
+    {
+      "what": "Details private until the report is public",
+      "where": "Injective Peggy Bridge",
+      "judge": "Code4rena",
+      "severity": "Medium",
+      "count": 1,
+      "date": "2026-02",
+      "url": "https://code4rena.com/@yonko"
+    },
+    {
+      "what": "Finding 1787",
+      "where": "XRP Ledger",
+      "judge": "Sherlock",
+      "severity": "Medium",
+      "count": 1,
+      "date": "2026-04",
+      "url": "https://audits.sherlock.xyz/contests/1260/voting/1787"
+    },
+    {
+      "what": "Finding 1786",
+      "where": "XRP Ledger",
+      "judge": "Sherlock",
+      "severity": "Low",
+      "count": 1,
+      "date": "2026-04",
+      "url": "https://audits.sherlock.xyz/contests/1260/voting/1786"
+    },
+    {
+      "what": "Finding 166, in a liquid staking program on Solana",
+      "where": "FrankSol",
+      "judge": "Solana Audit Arena",
+      "severity": "Medium",
+      "count": 1,
+      "date": "2026-05",
+      "url": "https://github.com/Frankcastleauditor/Solana-Audit-Arena/issues/166"
+    },
+    {
+      "what": "Five Lows. The public results page shows no names, so this row rests on my own records",
+      "where": "BattleChain Confidence Pools",
+      "judge": "CodeHawks",
+      "severity": "Low",
+      "count": 5,
+      "date": "2026-07",
+      "own_records": true,
+      "url": "https://codehawks.cyfrin.io/c/2026-07-battlechain-confidence-pools/results"
+    }
+  ],
+  "fixed": [
+    {
+      "what": "Anyone could take over another account's emergency stop and trigger it for good",
+      "where": "Merrymen",
+      "side": "fixed",
+      "url": "https://github.com/Merrymen-Labs/merrymen/issues/147"
+    },
+    {
+      "what": "ZEC sends were refused after the network upgrade",
+      "where": "Noro",
+      "side": "fixed",
+      "url": "https://github.com/Altumptic/Noro/issues/203"
+    },
+    {
+      "what": "The fuzz testing build was broken",
+      "where": "Zebra",
+      "side": "fixed",
+      "url": "https://github.com/ZcashFoundation/zebra/issues/11895"
+    },
+    {
+      "what": "A code check failed on Macs",
+      "where": "Zinder",
+      "side": "fixed",
+      "url": "https://github.com/ZcashFoundation/zinder/issues/1010"
+    },
+    {
+      "what": "The treasury feed was stuck",
+      "where": "OpenZcash",
+      "side": "fixed",
+      "url": "https://github.com/Michae2xl/openzcash/issues/304"
+    }
+  ],
+  "replays": [
+    {
+      "what": "Anyone could pull out every earlier launch's liquidity",
+      "where": "Unistreet Launchpad",
+      "result": "0.0072 WETH",
+      "url": "https://github.com/Yonkoo11/quorum/blob/main/prove/proofs/UnistreetLaunchpad.t.sol"
+    },
+    {
+      "what": "Anyone could mint the token to themselves",
+      "where": "Sandbox, SAND on Base",
+      "result": "1,000,000 SAND",
+      "url": "https://github.com/Yonkoo11/quorum/blob/main/prove/proofs/SandboxOFT.t.sol"
+    },
+    {
+      "what": "A wallet add-on let anyone trade away a user's USDC",
+      "where": "New Market Trading, a Safe module for Squid",
+      "result": "712 USDC",
+      "url": "https://github.com/Yonkoo11/quorum/blob/main/prove/proofs/NewMarketTrading.t.sol"
+    },
+    {
+      "what": "Rebuilt before reading how the real attack was done",
+      "where": "GaslessReservoir",
+      "result": "0.836 WETH",
+      "url": "https://github.com/Yonkoo11/quorum/blob/main/prove/proofs/GaslessReservoirEnabler.t.sol"
+    }
+  ],
+  "waiting": [
+    {
+      "what": "Private bug reports. No names until they are fixed",
+      "where": "Two projects",
+      "count": 2
+    },
+    {
+      "what": "One bug bounty report, not decided yet",
+      "where": "Immunefi",
+      "count": 1
+    }
+  ],
+  "refused": [
+    {
+      "what": "Eight more reports, none credited",
+      "where": "K2, Code4rena",
+      "count": 8
+    },
+    {
+      "what": "Three I withdrew, two were known or by design",
+      "where": "XRP Ledger, Sherlock",
+      "count": 5
+    },
+    {
+      "what": "One was intended behaviour, one was out of scope",
+      "where": "Immunefi",
+      "count": 2
+    },
+    {
+      "what": "One report, not accepted",
+      "where": "HackenProof",
+      "count": 1
+    },
+    {
+      "what": "One report in September, ruled invalid",
+      "where": "Solana Audit Arena",
+      "count": 1
+    },
+    {
+      "what": "Someone else reported the same bug first",
+      "where": "Polymarket, Cantina",
+      "count": 1
+    }
+  ]
+}
